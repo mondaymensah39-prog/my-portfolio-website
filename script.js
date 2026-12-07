@@ -71,3 +71,115 @@ ${message}
 const year = new Date().getFullYear();
 
 document.getElementById("current-year").textContent = year;
+
+// SCROLL REVEAL ANIMATION
+
+const revealElements = document.querySelectorAll(
+  ".about, .my-work, .services, .projects, .contact"
+);
+
+const observer = new IntersectionObserver(function(entries) {
+
+  entries.forEach(function(entry) {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add("active");
+
+    }
+
+  });
+
+}, {
+  threshold: 0.15
+});
+
+revealElements.forEach(function(element) {
+
+  element.classList.add("reveal");
+
+  observer.observe(element);
+
+});
+
+// BACK TO TOP BUTTON
+
+const backToTop = document.getElementById("back-to-top");
+
+// SHOW BUTTON WHEN SCROLLING
+
+window.addEventListener("scroll", function() {
+
+  if (window.scrollY > 300) {
+
+    backToTop.classList.add("show");
+
+  } else {
+
+    backToTop.classList.remove("show");
+
+  }
+
+});
+
+// SCROLL BACK TO TOP
+
+backToTop.addEventListener("click", function() {
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+});
+
+// TYPING ANIMATION
+
+const typingText = document.getElementById("typing-text");
+
+const words = [
+  "Web Developer",
+  "Graphic Designer",
+  "Custom Tote Bag Designer"
+];
+
+let wordIndex = 0;
+let letterIndex = 0;
+let isDeleting = false;
+
+function typeEffect() {
+
+  const currentWord = words[wordIndex];
+
+  if (isDeleting) {
+    typingText.textContent = currentWord.substring(0, letterIndex - 1);
+    letterIndex--;
+  } else {
+    typingText.textContent = currentWord.substring(0, letterIndex + 1);
+    letterIndex++;
+  }
+
+  let speed = isDeleting ? 50 : 100;
+
+  if (!isDeleting && letterIndex === currentWord.length) {
+    speed = 1500;
+    isDeleting = true;
+  } 
+  else if (isDeleting && letterIndex === 0) {
+    isDeleting = false;
+    wordIndex = (wordIndex + 1) % words.length;
+    speed = 500;
+  }
+
+  setTimeout(typeEffect, speed);
+}
+
+typeEffect();
+
+// PRELOADER
+
+window.addEventListener("load", function() {
+  const preloader = document.getElementById("preloader");
+
+  preloader.classList.add("hide");
+});

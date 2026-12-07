@@ -576,3 +576,120 @@ header {
   }
 
 }
+
+/* SCROLL ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* BACK TO TOP BUTTON */
+
+#back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 45px;
+  height: 45px;
+  background: #ff6b35;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 25px;
+  cursor: pointer;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+#back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#back-to-top:hover {
+  background: #e65320;
+  transform: translateY(-5px);
+}
+
+/* TYPING ANIMATION STYLE */
+
+.typing-line {
+  font-size: 22px;
+  color: #ffffff;
+  margin-top: 15px;
+  font-weight: 500;
+}
+
+#typing-text {
+  color: #ff6b35;
+  font-weight: bold;
+}
+
+.cursor {
+  color: #ff6b35;
+  font-weight: bold;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* PRELOADER */
+
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: #0b0b0d;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.loader {
+  width: 55px;
+  height: 55px;
+  border: 5px solid #333;
+  border-top: 5px solid #ff6b35;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+#preloader p {
+  color: #ffffff;
+  margin-top: 20px;
+  letter-spacing: 3px;
+  font-size: 14px;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* HIDE PRELOADER */
+
+#preloader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
