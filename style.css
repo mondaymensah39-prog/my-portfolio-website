@@ -340,6 +340,7 @@ header {
   border-radius: 8px;
   overflow: hidden;
   transition: 0.3s;
+  text-align: center;
 }
 
 .project-card img {
@@ -359,6 +360,16 @@ header {
   color: #aaaaaa;
   margin: 0 15px 20px;
   line-height: 1.6;
+}
+
+.project-card a {
+  background-color: #e65320;
+  color: #bbbbbb;
+  text-align: center;
+}
+.project-card a:hover {
+  transform: translateY(-8px);
+  border-color: #0c0400;
 }
 
 .project-card:hover {
@@ -693,3 +704,22 @@ header {
   opacity: 0;
   visibility: hidden;
 }
+
+PROJECT CARD HOVER EFFECT
+
+/* .project-card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+}
+
+.project-card img {
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover img {
+  transform: scale(1.05);
+} */
