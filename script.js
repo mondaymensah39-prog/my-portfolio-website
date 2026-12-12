@@ -39,30 +39,43 @@ navigationLinks.forEach(function(link) {
 
 // CONTACT FORM
 
+// CONTACT FORM - FORMSPREE
+
 const contactForm = document.getElementById("contact-form");
 
-contactForm.addEventListener("submit", function(event) {
+contactForm.addEventListener("submit", async function(event) {
 
   event.preventDefault();
 
-  const name = document.getElementById("name").value;
-  const email = document.getElementById("email").value;
-  const message = document.getElementById("message").value;
+  const formData = new FormData(contactForm);
 
-  const whatsappMessage = `
-Hello, my name is ${name}.
+  try {
 
-My email is ${email}.
+    const response = await fetch("https://formspree.io/f/xeakjljw", {
+      method: "POST",
+      body: formData,
+      headers: {
+        "Accept": "application/json"
+      }
+    });
 
-My message:
-${message}
-  `;
+    if (response.ok) {
 
-  const whatsappURL =
-    "https://wa.me/233556196131?text=" +
-    encodeURIComponent(whatsappMessage);
+      alert("Thank you! Your message has been sent successfully.");
 
-  window.open(whatsappURL, "_blank");
+      contactForm.reset();
+
+    } else {
+
+      alert("Sorry! Something went wrong. Please try again.");
+
+    }
+
+  } catch (error) {
+
+    alert("Unable to send your message. Please check your internet connection.");
+
+  }
 
 });
 
