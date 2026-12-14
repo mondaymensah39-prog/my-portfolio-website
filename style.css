@@ -796,3 +796,24 @@ header {
   transform: scale(1.2);
   transition: 0.3s ease;
 }
+
+/* FOOTER NAVIGATION ICONS */
+
+.footer-links a {
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-links a i {
+  color: #ff6b35;
+  margin-right: 7px;
+  font-size: 15px;
+}
+
+.footer-links a:hover {
+  color: #ff6b35;
+}
+
+.footer-links a:hover i {
+  transform: scale(1.2);
+}
