@@ -196,3 +196,63 @@ window.addEventListener("load", function() {
 
   preloader.classList.add("hide");
 });
+
+// DESIGN IMAGE PREVIEW
+
+const imageModal = document.getElementById("image-modal");
+const modalImage = document.getElementById("modal-image");
+const closeModal = document.getElementById("close-modal");
+
+const designPreviews = document.querySelectorAll(".design-preview");
+
+
+// OPEN IMAGE PREVIEW
+
+designPreviews.forEach(function(button) {
+
+  button.addEventListener("click", function() {
+
+    const imagePath = button.getAttribute("data-image");
+
+    modalImage.src = imagePath;
+
+    imageModal.classList.add("show");
+
+  });
+
+});
+
+
+// CLOSE USING THE X BUTTON
+
+closeModal.addEventListener("click", function() {
+
+  imageModal.classList.remove("show");
+
+});
+
+
+// CLOSE WHEN VISITOR CLICKS OUTSIDE THE IMAGE
+
+imageModal.addEventListener("click", function(event) {
+
+  if (event.target === imageModal) {
+
+    imageModal.classList.remove("show");
+
+  }
+
+});
+
+
+// CLOSE WHEN VISITOR PRESSES ESCAPE
+
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape") {
+
+    imageModal.classList.remove("show");
+
+  }
+
+});

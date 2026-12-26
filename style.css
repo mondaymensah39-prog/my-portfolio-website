@@ -817,3 +817,103 @@ header {
 .footer-links a:hover i {
   transform: scale(1.2);
 }
+
+/* PROJECT CATEGORIES */
+
+.project-category {
+  margin-top: 50px;
+}
+
+.category-title {
+  color: #ff6b35;
+  font-size: 24px;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+
+/* CLICKABLE DESIGN IMAGES */
+
+.design-preview {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+}
+
+.design-preview img {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+}
+
+
+/* IMAGE PREVIEW MODAL */
+
+.image-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+/* Show the modal when JavaScript adds the show class */
+
+.image-modal.show {
+  display: flex;
+}
+
+
+/* ENLARGED IMAGE */
+
+#modal-image {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+
+/* CLOSE BUTTON */
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 30px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 45px;
+  cursor: pointer;
+}
+
+
+/* MOBILE SCREEN */
+
+@media (max-width: 600px) {
+
+  .category-title {
+    font-size: 21px;
+  }
+
+  .image-modal {
+    padding: 50px 10px;
+  }
+
+  #modal-image {
+    max-width: 100%;
+    max-height: 80vh;
+  }
+
+  .close-modal {
+    top: 10px;
+    right: 20px;
+  }
+
+}
