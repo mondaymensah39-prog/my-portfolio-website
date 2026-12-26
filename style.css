@@ -917,3 +917,85 @@ header {
   }
 
 }
+
+/* SUCCESS POPUP */
+
+.success-popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 20000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.success-popup.show {
+  display: flex;
+}
+
+.success-box {
+  background: #151518;
+  padding: 40px 30px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  border: 1px solid #ff6b35;
+  animation: popupShow 0.4s ease;
+}
+
+.success-icon {
+  width: 65px;
+  height: 65px;
+  background: #28a745;
+  color: white;
+  font-size: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.success-box h2 {
+  color: white;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.success-box p {
+  color: #ccc;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.success-box button {
+  background: #ff6b35;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.success-box button:hover {
+  background: #e85a28;
+}
+
+@keyframes popupShow {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

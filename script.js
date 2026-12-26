@@ -41,7 +41,12 @@ navigationLinks.forEach(function(link) {
 
 // CONTACT FORM - FORMSPREE
 
+// CONTACT FORM - FORMSPREE
+
 const contactForm = document.getElementById("contact-form");
+
+const successPopup = document.getElementById("success-popup");
+const successClose = document.getElementById("success-close");
 
 contactForm.addEventListener("submit", async function(event) {
 
@@ -61,7 +66,7 @@ contactForm.addEventListener("submit", async function(event) {
 
     if (response.ok) {
 
-      alert("Thank you! Your message has been sent successfully.");
+      successPopup.classList.add("show");
 
       contactForm.reset();
 
@@ -78,6 +83,28 @@ contactForm.addEventListener("submit", async function(event) {
   }
 
 });
+
+
+// CLOSE SUCCESS POPUP
+
+successClose.addEventListener("click", function() {
+
+  successPopup.classList.remove("show");
+
+});
+
+// CLOSE POPUP WHEN CLICKING OUTSIDE
+
+successPopup.addEventListener("click", function(event) {
+
+  if (event.target === successPopup) {
+
+    successPopup.classList.remove("show");
+
+  }
+
+});
+
 
 // AUTOMATIC COPYRIGHT YEAR
 
