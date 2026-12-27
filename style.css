@@ -999,3 +999,58 @@ header {
     transform: scale(1);
   }
 }
+
+/* FIX PROJECT GALLERY ON MOBILE */
+
+@media (max-width: 768px) {
+
+  .projects {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    position: relative;
+  }
+
+  .project-category {
+    display: block;
+    width: 100%;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .projects-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .project-card {
+    display: block;
+    width: 100%;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .project-card img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .design-preview {
+    display: block;
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 500px) {
+
+  .projects-container {
+    grid-template-columns: 1fr;
+  }
+
+}

@@ -131,7 +131,7 @@ const observer = new IntersectionObserver(function(entries) {
   });
 
 }, {
-  threshold: 0.15
+  threshold: 0.01
 });
 
 revealElements.forEach(function(element) {
